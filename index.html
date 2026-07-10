@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1530"><meta name="description" content="PWA imersivo sobre anatomia macroscópica do sistema genital.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="style.css"><title>Sistema Genital • Anatomia Humana UEM</title></head><body>
+
+<div class="medical-symbols" aria-hidden="true">
+  <span class="med-symbol med-1">⚕</span>
+  <span class="med-symbol med-2">⚕</span>
+  <span class="med-symbol med-3">⚕</span>
+  <span class="med-symbol med-4">⚕</span>
+  <span class="med-symbol med-5">⚕</span>
+</div>
+
+<div class="aurora a1"></div><div class="aurora a2"></div>
+<header class="hero"><div class="hero-copy"><span class="kicker">Universidade Estadual de Maringá • UEM</span>
+<h1>Sistema Genital Feminino e Masculino</h1>
+<p>Aula imersiva de Anatomia Macroscópica com cards, slides narrados, comandos de voz, galeria local, anotações e modo offline.</p>
+<div class="actions"><button class="primary" data-open="cards">Começar a aula</button><button id="installBtn" class="secondary">⬇ Baixar app</button><button id="printBtn" class="secondary">🖨 PDF / imprimir</button></div></div>
+<div class="hero-art"><div class="holo"><span>⚕</span></div></div></header>
+<nav class="nav"><button class="nav-btn active" data-open="inicio">Início</button><button class="nav-btn" data-open="cards">Cards</button><button class="nav-btn" data-open="slides">Slides 1–14</button><button class="nav-btn" data-open="fotos">Fotos</button><button class="nav-btn" data-open="notas">Anotações</button></nav>
+<main class="container">
+<section id="inicio" class="view active">
+<article class="glass intro"><span class="pill">Problematização histórica</span><h2>Como a Anatomia desmontou a teoria do “útero errante”?</h2>
+<p>Durante séculos, acreditou-se que o útero poderia se deslocar pelo corpo. A observação anatômica demonstrou posição definida, relações topográficas e mecanismos de sustentação dos órgãos pélvicos.</p>
+<blockquote>“O que a observação direta do corpo revelou que antigas crenças não conseguiam explicar?”</blockquote></article>
+<div class="stats"><div><strong>1h10</strong><span>Aula introdutória</span></div><div><strong>14</strong><span>Slides narrados</span></div><div><strong>8</strong><span>Cards interativos</span></div><div><strong>Offline</strong><span>Fotos e notas</span></div></div>
+<article class="glass"><h2>Fluxogramas gerais</h2><div class="flows">
+<div class="flow female"><h3>Feminino</h3><b>Ovário</b><i>↓</i><b>Tuba uterina</b><i>↓</i><b>Útero</b><i>↓</i><b>Colo</b><i>↓</i><b>Vagina</b><i>↓</i><b>Vulva</b></div>
+<div class="flow male"><h3>Masculino</h3><b>Testículo</b><i>↓</i><b>Epidídimo</b><i>↓</i><b>Ducto deferente</b><i>↓</i><b>Ducto ejaculatório</b><i>↓</i><b>Uretra</b><small>Glândulas anexas: vesículas seminais, próstata e bulbouretrais.</small></div>
+</div></article></section>
+<section id="cards" class="view"><div class="section-title"><div><span class="kicker">Roteiro da aula</span><h2>Cards interativos</h2><p class="section-subtitle">Cada card apresenta uma etapa da aula, pergunta-problema, tópicos essenciais e uma curiosidade.</p></div><button id="expandBtn" class="secondary">Expandir todos</button></div><div id="cardsGrid" class="cards-grid"></div></section>
+<section id="slides" class="view"><div class="section-title"><div><span class="kicker">Modo apresentação</span><h2>Slides com legenda, explicação e áudio</h2></div>
+<div class="actions compact"><button id="voiceBtn" class="secondary">🎙 Voz</button><button id="speakBtn" class="secondary">🔊 Ouvir</button><button id="fullscreenBtn" class="primary">⛶ Tela cheia</button></div></div>
+<div id="voiceStatus" class="voice-status">Comandos: “próximo”, “anterior”, “primeiro”, “último”, “tela cheia”, “sair da tela cheia” e “ler slide”.</div>
+<div id="slideStage" class="slide-stage" tabindex="0"><button id="prevBtn" class="arrow left">‹</button><article class="slide"><div class="image-wrap"><img id="slideImage" alt=""></div>
+<div class="slide-copy"><span id="slideNumber" class="pill"></span><h2 id="slideTitle"></h2><h3 id="slideCaption"></h3><p id="slideExplanation"></p></div></article><button id="nextBtn" class="arrow right">›</button></div>
+<div class="slide-bottom"><span id="counter"></span><div id="dots" class="dots"></div></div></section>
+<section id="fotos" class="view"><div class="section-title"><div><span class="kicker">IndexedDB</span><h2>Galeria de fotos</h2></div>
+<label class="primary upload">＋ Inserir fotos<input id="photoInput" type="file" accept="image/*" multiple hidden></label></div>
+<article class="glass helper">As imagens ficam salvas apenas no navegador do aparelho. Nenhuma foto é enviada para servidores.</article><div id="photoGrid" class="photo-grid"></div><p id="photoEmpty" class="empty">Nenhuma foto inserida.</p></section>
+<section id="notas" class="view"><div class="section-title"><div><span class="kicker">IndexedDB</span><h2>Anotações da aula</h2></div></div>
+<article class="glass editor"><label>Título<input id="noteTitle" placeholder="Ex.: dúvidas sobre pelve menor"></label><label>Anotação<textarea id="noteBody" rows="7" placeholder="Escreva observações, perguntas e pontos para revisar..."></textarea></label>
+<div class="actions"><button id="saveNoteBtn" class="primary">Salvar</button><button id="clearNoteBtn" class="secondary">Limpar</button></div></article>
+<div id="notesList" class="notes-list"></div><p id="notesEmpty" class="empty">Nenhuma anotação salva.</p></section></main>
+<aside class="robot-area"><div id="robotChat" class="robot-chat open"><button id="closeRobot" class="close">×</button><strong>Robô Anatomia</strong><p id="robotText">Olá! Posso oferecer dicas de estudo, curiosidades e incentivo.</p>
+<div><button data-bot="study">Dica</button><button data-bot="curiosity">Curiosidade</button><button data-bot="motivation">Incentivo</button></div></div><button id="robotBtn" class="robot">🤖</button></aside>
+<div id="toast" class="toast"></div><script src="data.js"></script><script src="db.js"></script><script src="app.js"></script></body></html>
